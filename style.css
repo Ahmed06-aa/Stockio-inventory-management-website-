@@ -1,0 +1,341 @@
+:root {
+  --navy: #1e3a8a;
+  --navy-dark: #172b6b;
+  --amber: #f59e0b;
+  --ink: #412402;
+  --ok: #16a34a;
+  --low: #dc2626;
+  --line: rgba(30, 58, 138, 0.28);
+  --radius: 14px;
+  --bs-body-bg: #f1f5f9;
+  --bs-body-color: #0f172a;
+  --bs-body-font-family: "Poppins", system-ui, sans-serif;
+}
+html[data-bs-theme="dark"] {
+  --bs-body-bg: #0b1220;
+  --bs-body-color: #e2e8f0;
+  --line: rgba(148, 163, 184, 0.35);
+}
+:lang(ar) {
+  --bs-body-font-family: "Cairo", system-ui, sans-serif;
+}
+.card {
+  --bs-card-border-radius: var(--radius);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--navy);
+  --bs-btn-border-color: var(--navy);
+  --bs-btn-hover-bg: var(--navy-dark);
+  --bs-btn-hover-border-color: var(--navy-dark);
+  --bs-btn-active-bg: var(--navy-dark);
+  --bs-btn-active-border-color: var(--navy-dark);
+}
+
+/* Boutons de la barre : pastilles */
+.btn-amber,
+.btn-nav {
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.5rem 1.3rem;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.btn-amber {
+  background: var(--amber);
+  border: 1.5px solid var(--amber);
+  color: var(--ink);
+}
+.btn-amber:hover {
+  background: #fbb03b;
+  border-color: #fbb03b;
+  color: var(--ink);
+}
+.btn-nav {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  color: #fff;
+  font-weight: 500;
+}
+.btn-nav:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* Logo : "Stock" blanc et gras, "io" ambre et fin */
+.logo {
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.5rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.logo span {
+  color: var(--amber);
+  font-weight: 300;
+}
+.logo-dark {
+  color: var(--navy);
+}
+
+/* Barre du haut */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.8rem 0;
+  background: var(--navy);
+  box-shadow: 0 2px 14px rgba(23, 43, 107, 0.35);
+}
+.topbar-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.7rem;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.menu-btn:hover {
+  background: var(--amber);
+  color: var(--ink);
+}
+.auth-zone {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Barre de recherche en pastille */
+.search {
+  flex: 1 1 240px;
+  max-width: 480px;
+  margin-inline: auto;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.95rem;
+}
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+.search-box:focus-within {
+  background: #fff;
+  color: var(--navy);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 0.25rem rgba(245, 158, 11, 0.35);
+}
+.search-box:focus-within input::placeholder {
+  color: #64748b;
+}
+
+/* Sélecteur de langue */
+.lang-select {
+  appearance: none;
+  border-radius: 999px;
+  padding: 0.4rem 1.9rem 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E")
+    no-repeat right 0.7rem center;
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+}
+.lang-select option {
+  color: #0f172a;
+}
+
+@media (max-width: 767px) {
+  .search {
+    order: 5;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .btn-amber {
+    padding: 0.45rem 1rem;
+  }
+}
+
+/* Connexion */
+.auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  padding: 1rem;
+}
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Rectangles d'indicateurs */
+.kpi {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border: 2px solid var(--navy);
+  box-shadow: 0 4px 14px rgba(30, 58, 138, 0.08);
+}
+.kpi-icon {
+  flex: 0 0 3.2rem;
+  width: 3.2rem;
+  height: 3.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.16);
+  color: #b45309;
+  font-size: 1.5rem;
+}
+.kpi strong {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--navy);
+}
+html[data-bs-theme="dark"] .kpi strong {
+  color: #fff;
+}
+.kpi div > span {
+  font-size: 0.85rem;
+  color: var(--bs-secondary-color);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+.section-title::before {
+  content: "";
+  width: 0.35rem;
+  height: 1.5rem;
+  border-radius: 3px;
+  background: var(--amber);
+}
+
+/* Cadres produits */
+.min-w-0 {
+  min-width: 0;
+}
+.product-card {
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--amber);
+  box-shadow: 0 10px 24px rgba(30, 58, 138, 0.15);
+}
+.product-card img {
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  background: #fff;
+  padding: 1rem;
+}
+.product-card .card-body {
+  border-top: 1px solid var(--line);
+}
+.product-card .desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Quantité encadrée : vert si > 10, rouge si <= 10 */
+.stock-box {
+  flex: 0 0 auto;
+  min-width: 4rem;
+  text-align: center;
+  border: 2px solid;
+  border-radius: 0.7rem;
+  padding: 0.3rem 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.1;
+  background: rgba(255, 255, 255, 0.6);
+}
+.stock-box small {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 400;
+}
+.stock-ok {
+  color: var(--ok);
+  border-color: var(--ok);
+}
+.stock-low {
+  color: var(--low);
+  border-color: var(--low);
+}
+
+/* Formulaire */
+.form-card {
+  max-width: 820px;
+  margin-inline: auto;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 0.2rem rgba(245, 158, 11, 0.3);
+}
+.image-preview {
+  max-height: 180px;
+  max-width: 100%;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.5rem;
+}
+
+/* Boutons Modifier / Supprimer : au-dessus du lien étendu de la carte */
+.card-actions {
+  position: relative;
+  z-index: 2;
+}
